@@ -2,7 +2,15 @@
 
 개발자 대시보드의 각 칸에 그대로 붙여 넣는 글입니다.
 
-제출하기 전에 GitHub 저장소를 공개로 바꿔야 합니다. 홈페이지·지원·개인정보처리방침 주소와 "소스 코드 공개" 문장이 모두 저장소를 가리키는데, 비공개 상태에서는 다른 사람에게 열리지 않습니다. 저장소를 비공개로 둘 거라면 그 네 군데를 빼고 제출합니다.
+2026-12-07 현재 스토어에는 올리지 않았습니다. 개발자 등록에 1회 등록비(구글 안내 기준 5달러)가 들기 때문입니다. 나중에 올리기로 하면 이 문서를 그대로 씁니다.
+
+주소 칸에 넣을 값은 다음과 같습니다.
+
+| 칸 | 주소 |
+| --- | --- |
+| 홈페이지 | https://github.com/Bemyvendelime/coupang-play-zoom |
+| 지원 | https://github.com/Bemyvendelime/coupang-play-zoom/issues |
+| 개인정보처리방침 | https://github.com/Bemyvendelime/coupang-play-zoom/blob/main/PRIVACY.md |
 
 ## 스토어 등록정보 (Store listing)
 

@@ -64,10 +64,12 @@ def master(glyph_scale=0.88, gamma=0.85):
     g = g.resize((gs, gs), Image.LANCZOS)
     r_, g_, b_, a_ = g.split()
     if LIGHT:
-        # glossy black: invert the metal, then push the body darker
-        inv = [255 - i for i in range(256)]
-        dark = [int(255 * (i / 255.0) ** 1.5) for i in range(256)]
-        r_, g_, b_ = (c.point(inv).point(dark) for c in (r_, g_, b_))
+        # glossy black: invert brightness only (hue kept, so the prismatic fringe
+        # stays red/blue and the body goes neutral black), then push it darker
+        y_, cb_, cr_ = Image.merge('RGB', (r_, g_, b_)).convert('YCbCr').split()
+        y_ = y_.point([int(255 * ((255 - i) / 255.0) ** 1.55) for i in range(256)])
+        soft = [int(128 + (i - 128) * 0.85) for i in range(256)]
+        r_, g_, b_ = Image.merge('YCbCr', (y_, cb_.point(soft), cr_.point(soft))).convert('RGB').split()
     else:
         lut = [int(255 * (i / 255.0) ** gamma) for i in range(256)]
         r_, g_, b_ = (c.point(lut) for c in (r_, g_, b_))

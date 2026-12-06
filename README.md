@@ -27,13 +27,9 @@
 
 ## 설치
 
-### 크롬 웹 스토어
+크롬 웹 스토어에는 올리지 않았습니다. 아래 순서로 직접 설치합니다.
 
-심사 전입니다. 등록되면 여기에 링크를 적습니다.
-
-### 직접 설치
-
-1. 이 저장소를 내려받아 압축을 풉니다.
+1. 이 페이지 위쪽의 **Code → Download ZIP** 으로 저장소를 내려받아 압축을 풉니다.
 2. 크롬 주소창에 `chrome://extensions` 를 입력합니다.
 3. 오른쪽 위 **개발자 모드**를 켭니다.
 4. **압축해제된 확장 프로그램을 로드합니다**를 누르고 받은 폴더를 고릅니다.
@@ -56,11 +52,11 @@
 | `popup.html`, `popup.js` | 툴바 아이콘을 눌렀을 때 뜨는 설정 창 |
 | `icons/` | 확장 아이콘 |
 | `design/` | 아이콘 원본과 만드는 도구 |
-| `store/` | 크롬 웹 스토어 등록용 글과 이미지 |
+| `store/` | 크롬 웹 스토어에 올릴 때 쓸 글과 이미지 (아직 올리지 않음) |
 
 ## 아이콘
 
-재생 삼각형이 좌우로 넓어지는 모양입니다. 재질은 [Paper Shaders](https://github.com/paper-design/shaders)의 liquid metal 셰이더([liquid-logo](https://github.com/paper-design/liquid-logo)와 같은 효과)로 렌더했습니다. 만드는 방법은 [design/README.md](design/README.md)에 있습니다.
+재생 삼각형이 좌우로 넓어지는 모양을 흰 타일 위에 검은 유리 재질로 올렸습니다. 재질은 [Paper Shaders](https://github.com/paper-design/shaders)의 liquid metal 셰이더([liquid-logo](https://github.com/paper-design/liquid-logo)와 같은 효과)로 렌더했습니다. 만드는 방법은 [design/README.md](design/README.md)에 있습니다.
 
 ## 라이선스
 
