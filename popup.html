@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>와이드 맞춤 for 쿠팡플레이</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    width: 300px;
+    margin: 0;
+    padding: 16px;
+    background: #111418;
+    color: #f2f4f6;
+    font: 14px/1.5 "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  }
+  h1 { margin: 0 0 12px; font-size: 15px; font-weight: 700; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; }
+  .row + .row { border-top: 1px solid #262b31; }
+  label { cursor: pointer; }
+  input[type="checkbox"], input[type="radio"] { accent-color: #00a2ff; }
+  input[type="range"] { width: 100%; accent-color: #00a2ff; }
+  .modes { display: flex; gap: 14px; }
+  .value { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .slider { padding: 4px 0 10px; }
+  .status { margin: 4px 0 12px; padding: 8px 10px; border-radius: 8px; background: #1b2026; color: #aeb6bf; font-size: 13px; }
+  dl { margin: 12px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13px; color: #aeb6bf; }
+  dt { font-weight: 700; color: #f2f4f6; white-space: nowrap; }
+  dd { margin: 0; }
+</style>
+</head>
+<body>
+  <h1>와이드 맞춤 <span style="font-weight:500;color:#aeb6bf">for 쿠팡플레이</span></h1>
+  <div class="status" id="status">재생 화면에서 열면 지금 배율이 보입니다.</div>
+
+  <div class="row">
+    <label for="on">영상 확대</label>
+    <input type="checkbox" id="on">
+  </div>
+  <div class="row">
+    <span>배율</span>
+    <span class="modes">
+      <label><input type="radio" name="mode" id="auto" value="auto"> 자동</label>
+      <label><input type="radio" name="mode" id="manual" value="manual"> 수동</label>
+    </span>
+  </div>
+  <div class="row">
+    <span>수동 배율</span>
+    <span class="value" id="value">1.35배</span>
+  </div>
+  <div class="slider">
+    <input type="range" id="scale" min="1" max="2" step="0.05" value="1.35">
+  </div>
+
+  <dl>
+    <dt>Alt + W</dt><dd>켜기 / 끄기</dd>
+    <dt>Alt + ↑ ↓</dt><dd>배율 0.05 씩</dd>
+    <dt>Alt + 0</dt><dd>자동 배율로</dd>
+  </dl>
+  <script src="popup.js"></script>
+</body>
+</html>

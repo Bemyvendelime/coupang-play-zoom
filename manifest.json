@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "와이드 맞춤 for 쿠팡플레이",
+  "short_name": "와이드 맞춤",
+  "version": "1.0.0",
+  "description": "21:9 모니터에서 쿠팡플레이 영상을 화면 폭에 맞게 확대합니다. Alt+W 켜고 끄기, Alt+↑/↓ 배율, Alt+0 자동. 비공식 확장.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://*.coupangplay.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_title": "와이드 맞춤 for 쿠팡플레이",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    },
+    "default_popup": "popup.html"
+  }
+}

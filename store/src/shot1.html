@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>screenshot 1</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 800px; overflow: hidden; }
+  body {
+    background: radial-gradient(1200px 700px at 50% -10%, #23242a 0%, #0b0b0d 62%);
+    color: #f4f5f8;
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    letter-spacing: 0;
+  }
+  .head { position: absolute; left: 64px; top: 48px; right: 64px; display: flex; align-items: center; gap: 22px; }
+  .head img { width: 84px; height: 84px; }
+  .kicker { font-family: "Jost", sans-serif; font-weight: 600; font-size: 17px; letter-spacing: 0.14em; color: #9aa0ad; text-transform: uppercase; }
+  h1 { font-size: 44px; font-weight: 800; line-height: 1.2; margin-top: 2px; }
+  .stage { position: absolute; left: 64px; right: 64px; top: 196px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .label { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+  .label b { font-family: "Bebas Neue", sans-serif; font-weight: 400; font-size: 34px; letter-spacing: 0.04em; }
+  .label span { font-size: 19px; color: #b4b9c4; font-weight: 500; }
+  .monitor { border-radius: 14px; padding: 9px; background: linear-gradient(#3a3b42, #1b1c20); box-shadow: 0 24px 60px rgba(0,0,0,.6); }
+  .screen { position: relative; width: 100%; aspect-ratio: 43 / 18; background: #000; border-radius: 6px; overflow: hidden; }
+  .video { position: absolute; top: 0; bottom: 0; left: 50%; aspect-ratio: 16 / 9; transform: translateX(-50%); display: flex; align-items: center; }
+  .video.zoom { transform: translateX(-50%) scale(1.34375); }
+  .video svg { width: 100%; display: block; }
+  .guide { position: absolute; top: 0; bottom: 0; left: 50%; aspect-ratio: 16 / 9; transform: translateX(-50%); border-left: 2px dashed rgba(255,255,255,.28); border-right: 2px dashed rgba(255,255,255,.28); }
+  .sub { position: absolute; left: 0; right: 0; bottom: 9%; text-align: center; font-size: 15px; font-weight: 600; color: #fff; text-shadow: 0 1px 3px #000, 0 0 8px #000; }
+  .stand { width: 120px; height: 16px; margin: 0 auto; background: linear-gradient(#2b2c31, #17181b); clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%); }
+  .cap { margin-top: 18px; display: flex; align-items: baseline; gap: 14px; }
+  .cap .num { font-family: "Bebas Neue", sans-serif; font-size: 62px; line-height: 1; }
+  .cap .txt { font-size: 19px; color: #c9cdd6; line-height: 1.45; font-weight: 500; }
+  .after .num { color: #fff; }
+  .before .num { color: #7d828e; }
+  .keys { position: absolute; left: 64px; right: 64px; bottom: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .key { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
+  kbd { font-family: "Jost", sans-serif; font-weight: 600; font-size: 21px; padding: 6px 12px; border-radius: 8px; background: linear-gradient(#fdfdff, #c9ccd6); color: #111; white-space: nowrap; }
+  .key span { font-size: 19px; font-weight: 600; }
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1c2a4a"/><stop offset=".55" stop-color="#c0566b"/><stop offset="1" stop-color="#f3a45c"/>
+      </linearGradient>
+      <symbol id="scene" viewBox="0 0 478 200" preserveAspectRatio="none">
+        <rect width="478" height="200" fill="url(#sky)"/>
+        <circle cx="330" cy="118" r="34" fill="#ffe2a8"/>
+        <path d="M0 150 L70 96 L130 138 L205 78 L290 150 L360 112 L478 160 L478 200 L0 200 Z" fill="#2a2140"/>
+        <path d="M0 172 L90 140 L190 170 L300 144 L410 172 L478 158 L478 200 L0 200 Z" fill="#15111f"/>
+        <g fill="#fff" opacity=".9"><circle cx="60" cy="34" r="1.6"/><circle cx="140" cy="22" r="1.2"/><circle cx="235" cy="40" r="1.4"/><circle cx="420" cy="28" r="1.5"/><circle cx="388" cy="56" r="1"/></g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="head">
+    <img src="../../design/icon-master-1024.png" alt="">
+    <div>
+      <div class="kicker">Wide Fit for Coupang Play</div>
+      <h1>21:9 모니터를 꽉 채우는 쿠팡플레이</h1>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="before">
+      <div class="label"><b>BEFORE</b><span>전체화면 그대로</span></div>
+      <div class="monitor"><div class="screen">
+        <div class="video"><svg viewBox="0 0 478 200"><use href="#scene"/></svg></div>
+        <div class="guide"></div>
+        <div class="sub">좌우와 위아래가 모두 검은 띠</div>
+      </div></div>
+      <div class="stand"></div>
+      <div class="cap"><span class="num">74%</span><span class="txt">그림이 화면 폭의<br>4분의 3만 씁니다</span></div>
+    </div>
+    <div class="after">
+      <div class="label"><b>AFTER</b><span>와이드 맞춤 켬</span></div>
+      <div class="monitor"><div class="screen">
+        <div class="video zoom"><svg viewBox="0 0 478 200"><use href="#scene"/></svg></div>
+        <div class="sub">자막과 버튼 크기는 그대로</div>
+      </div></div>
+      <div class="stand"></div>
+      <div class="cap"><span class="num">100%</span><span class="txt">영상만 1.34배 키워<br>화면 폭을 채웁니다</span></div>
+    </div>
+  </div>
+
+  <div class="keys">
+    <div class="key"><kbd>Alt + W</kbd><span>켜기 / 끄기</span></div>
+    <div class="key"><kbd>Alt + ↑ ↓</kbd><span>배율 조절</span></div>
+    <div class="key"><kbd>Alt + 0</kbd><span>자동 배율</span></div>
+  </div>
+</body>
+</html>

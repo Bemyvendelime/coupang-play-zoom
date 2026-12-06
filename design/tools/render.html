@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><title>render</title>
+<body style="margin:0;background:#888">
+<div id="host" style="width:1024px;height:1024px"></div>
+<pre id="log"></pre>
+<script type="module">
+import { ShaderMount, liquidMetalFragmentShader, toProcessedLiquidMetal, getShaderColorFromString, ShaderFitOptions } from './shaders/index.js';
+const P = new URLSearchParams(location.search);
+const tag = P.get('tag') || 'a';
+const NL = String.fromCharCode(10);
+const log = (m) => {
+  const el = document.getElementById('log');
+  el.textContent += m + NL;
+  return fetch('/save?name=' + tag + '_log.txt', { method: 'POST', body: el.textContent });
+};
+const num = (k, d) => P.has(k) ? parseFloat(P.get(k)) : d;
+const src = P.get('src') || 'g1.svg';
+const frames = (P.get('frames') || '0').split(',').map(Number);
+const size = num('size', 1024);
+const host = document.getElementById('host'); host.style.width = host.style.height = size + 'px';
+try {
+  const { pngBlob } = await toProcessedLiquidMetal(src);
+  const img = new Image(); img.src = URL.createObjectURL(pngBlob); await img.decode();
+  for (const frame of frames) {
+    host.innerHTML = '';
+    const uniforms = {
+      u_colorBack: getShaderColorFromString(P.get('back') || '#00000000'),
+      u_colorTint: getShaderColorFromString(P.get('tint') || '#ffffff'),
+      u_image: img, u_isImage: true, u_shape: 0,
+      u_repetition: num('rep', 2), u_softness: num('soft', 0.1),
+      u_shiftRed: num('sr', 0.3), u_shiftBlue: num('sb', 0.3),
+      u_distortion: num('dist', 0.07), u_contour: num('cont', 0.4), u_angle: num('angle', 70),
+      u_fit: ShaderFitOptions.contain, u_scale: num('scale', 1), u_rotation: 0,
+      u_originX: 0.5, u_originY: 0.5, u_offsetX: 0, u_offsetY: 0, u_worldWidth: 0, u_worldHeight: 0,
+    };
+    const m = new ShaderMount(host, liquidMetalFragmentShader, uniforms, { preserveDrawingBuffer: true, premultipliedAlpha: false, alpha: true }, 0, frame, 1, size * size * 4);
+    await new Promise(r => setTimeout(r, 250));
+    const c = host.querySelector('canvas');
+    const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+    await fetch('/save?name=' + encodeURIComponent(tag + '_f' + frame + '.png'), { method: 'POST', body: blob });
+    if (m.dispose) m.dispose();
+  }
+  await log('DONE ' + frames.length);
+} catch (e) { await log('ERR ' + (e && e.stack || e)); }
+</script>

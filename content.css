@@ -1,0 +1,29 @@
+/* 영상(video)만 키운다. 자막·조작 버튼은 다른 요소라서 제자리에 남는다.
+   넘치는 부분은 쿠팡플레이의 #playerWrapper(overflow:hidden)가 잘라 준다. */
+html.cpz-on video {
+  transform: scale(var(--cpz, 1)) !important;
+  transform-origin: center center !important;
+  transition: transform 0.18s ease-out;
+}
+
+#cpz-toast {
+  position: fixed;
+  top: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font: 600 15px/1.2 "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  letter-spacing: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+#cpz-toast.cpz-show {
+  opacity: 1;
+}

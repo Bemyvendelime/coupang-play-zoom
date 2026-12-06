@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>screenshot 2</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 800px; overflow: hidden; }
+  body {
+    background: radial-gradient(1100px 700px at 20% 0%, #23242a 0%, #0b0b0d 62%);
+    color: #f4f5f8;
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    letter-spacing: 0;
+    display: grid; grid-template-columns: 560px 1fr; align-items: center;
+  }
+  .left { display: flex; justify-content: center; }
+  /* popup mock: same markup and colors as popup.html, drawn 1.55x */
+  .popup { width: 300px; padding: 16px; background: #111418; color: #f2f4f6; font-size: 14px; line-height: 1.5; border-radius: 12px; border: 1px solid #2c3138; box-shadow: 0 30px 80px rgba(0,0,0,.7); zoom: 1.55; }
+  .popup h2 { margin: 0 0 12px; font-size: 15px; font-weight: 700; }
+  .popup h2 span { font-weight: 500; color: #aeb6bf; }
+  .status { margin: 4px 0 12px; padding: 8px 10px; border-radius: 8px; background: #1b2026; color: #aeb6bf; font-size: 13px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; }
+  .row + .row { border-top: 1px solid #262b31; }
+  .check { width: 14px; height: 14px; border-radius: 3px; background: #00a2ff; position: relative; }
+  .check::after { content: ""; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .modes { display: flex; gap: 14px; }
+  .radio { display: inline-block; width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid #8a929c; vertical-align: -2px; margin-right: 4px; }
+  .radio.on { border-color: #00a2ff; background: radial-gradient(#00a2ff 0 42%, transparent 46%); }
+  .value { font-weight: 700; }
+  .track { height: 4px; border-radius: 2px; background: #3a4048; position: relative; margin: 10px 0 16px; }
+  .track::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 35%; border-radius: 2px; background: #00a2ff; }
+  .track::after { content: ""; position: absolute; left: 35%; top: 50%; width: 14px; height: 14px; border-radius: 50%; background: #00a2ff; transform: translate(-50%, -50%); }
+  .popup dl { margin: 12px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13px; color: #aeb6bf; }
+  .popup dt { font-weight: 700; color: #f2f4f6; white-space: nowrap; }
+
+  .right { padding-right: 72px; }
+  .kicker { font-family: "Jost", sans-serif; font-weight: 600; font-size: 17px; letter-spacing: 0.14em; color: #9aa0ad; text-transform: uppercase; }
+  h1 { font-size: 42px; font-weight: 800; line-height: 1.25; margin: 6px 0 34px; }
+  .item { display: grid; grid-template-columns: 150px 1fr; gap: 22px; padding: 20px 0; border-top: 1px solid rgba(255,255,255,.14); align-items: baseline; }
+  .item:last-child { border-bottom: 1px solid rgba(255,255,255,.14); }
+  .item b { font-family: "Bebas Neue", sans-serif; font-weight: 400; font-size: 30px; letter-spacing: 0.04em; color: #fff; }
+  .item p { word-break: keep-all; font-size: 20px; line-height: 1.55; color: #cfd3dc; font-weight: 500; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <div class="popup">
+      <h2>와이드 맞춤 <span>for 쿠팡플레이</span></h2>
+      <div class="status">지금 1.34배 (자동 계산값 1.34배)</div>
+      <div class="row"><span>영상 확대</span><span class="check"></span></div>
+      <div class="row"><span>배율</span><span class="modes"><span><i class="radio on"></i>자동</span><span><i class="radio"></i>수동</span></span></div>
+      <div class="row"><span>수동 배율</span><span class="value">1.35배</span></div>
+      <div class="track"></div>
+      <dl>
+        <dt>Alt + W</dt><dd>켜기 / 끄기</dd>
+        <dt>Alt + ↑ ↓</dt><dd>배율 0.05 씩</dd>
+        <dt>Alt + 0</dt><dd>자동 배율로</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="right">
+    <div class="kicker">Settings</div>
+    <h1>배율은 자동으로,<br>필요하면 직접</h1>
+    <div class="item"><b>AUTO</b><p>모니터와 영상의 비율로 배율을 계산합니다. 3440×1440 모니터라면 1.34배입니다.</p></div>
+    <div class="item"><b>MANUAL</b><p>영화마다 검은 띠 두께가 다릅니다. 1.00배부터 0.05배씩 맞출 수 있습니다.</p></div>
+    <div class="item"><b>OFF</b><p>검은 띠가 없는 예능·스포츠는 Alt + W 로 끄면 원래 화면으로 돌아갑니다.</p></div>
+    <div class="item"><b>PRIVATE</b><p>설정은 브라우저 안에만 저장합니다. 밖으로 보내는 정보가 없습니다.</p></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,7 @@
+dist/
+design/tools/shaders/
+design/tools/out/
+design/tools/chrome-profile-*/
+*.zip
+.DS_Store
+Thumbs.db
