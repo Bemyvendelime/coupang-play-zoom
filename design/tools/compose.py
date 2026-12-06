@@ -1,11 +1,16 @@
 """Compose the extension icon set from a liquid-metal glyph render.
 
-usage: compose.py <glyph_render.png> <out_dir>
+usage: compose.py <glyph_render.png> <out_dir> [dark|light]
+
+dark  = black tile, bright liquid glyph (default)
+light = white tile, glyph inverted to glossy black
 """
 import sys, os
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 
 src, out = sys.argv[1], sys.argv[2]
+mode = sys.argv[3] if len(sys.argv) > 3 else 'dark'
+LIGHT = mode == 'light'
 os.makedirs(out, exist_ok=True)
 M = 1024          # master tile size
 SS = 4            # supersample for masks
@@ -29,22 +34,24 @@ def squircle_mask(size, n=5.0):
 
 
 def tile(size):
-    """Black glassy tile with a soft top light and a hairline rim."""
+    """Glassy tile with a soft top light and a hairline rim."""
     mask = squircle_mask(size)
-    base = Image.new('RGBA', (size, size), (0, 0, 0, 255))
-    # top-to-bottom charcoal -> black
     grad = Image.new('L', (1, size))
     for y in range(size):
         t = y / max(1, size - 1)
-        grad.putpixel((0, y), int(34 * (1 - t) ** 1.6 + 4))
+        if LIGHT:
+            grad.putpixel((0, y), int(255 - 26 * t ** 1.4))
+        else:
+            grad.putpixel((0, y), int(34 * (1 - t) ** 1.6 + 4))
     g = grad.resize((size, size))
-    base = Image.merge('RGBA', (g, g, ImageChops.add(g, Image.new('L', (size, size), 3)), Image.new('L', (size, size), 255)))
-    # hairline rim: mask minus eroded mask
+    blue = g if LIGHT else ImageChops.add(g, Image.new('L', (size, size), 3))
+    base = Image.merge('RGBA', (g, g, blue, Image.new('L', (size, size), 255)))
     w = max(1, round(size / 256))
     inner = mask.filter(ImageFilter.MinFilter(2 * w + 1))
     rim = ImageChops.subtract(mask, inner)
-    rim_layer = Image.new('RGBA', (size, size), (255, 255, 255, 0))
-    rim_layer.putalpha(rim.point(lambda a: int(a * 0.22)))
+    rim_color = (0, 0, 0, 0) if LIGHT else (255, 255, 255, 0)
+    rim_layer = Image.new('RGBA', (size, size), rim_color)
+    rim_layer.putalpha(rim.point(lambda a: int(a * (0.16 if LIGHT else 0.22))))
     base.alpha_composite(rim_layer)
     base.putalpha(mask)
     return base
@@ -55,18 +62,28 @@ def master(glyph_scale=0.88, gamma=0.85):
     g = Image.open(src).convert('RGBA')
     gs = int(M * glyph_scale)
     g = g.resize((gs, gs), Image.LANCZOS)
-    lut = [int(255 * (i / 255.0) ** gamma) for i in range(256)]
     r_, g_, b_, a_ = g.split()
-    g = Image.merge('RGBA', (r_.point(lut), g_.point(lut), b_.point(lut), a_))
-    # soft glow under the metal so dark bands still separate from the tile
-    glow = Image.new('RGBA', (M, M), (0, 0, 0, 0))
-    a = g.split()[3].filter(ImageFilter.GaussianBlur(M * 0.02))
-    gl = Image.new('RGBA', (gs, gs), (190, 200, 230, 0))
-    gl.putalpha(a.point(lambda v: int(v * 0.28)))
+    if LIGHT:
+        # glossy black: invert the metal, then push the body darker
+        inv = [255 - i for i in range(256)]
+        dark = [int(255 * (i / 255.0) ** 1.5) for i in range(256)]
+        r_, g_, b_ = (c.point(inv).point(dark) for c in (r_, g_, b_))
+    else:
+        lut = [int(255 * (i / 255.0) ** gamma) for i in range(256)]
+        r_, g_, b_ = (c.point(lut) for c in (r_, g_, b_))
+    g = Image.merge('RGBA', (r_, g_, b_, a_))
     off = (M - gs) // 2
-    glow.alpha_composite(gl, (off, off))
     layer = Image.new('RGBA', (M, M), (0, 0, 0, 0))
-    layer.alpha_composite(glow)
+    # dark: soft glow so dark bands separate from the tile; light: soft drop shadow
+    blur = a_.filter(ImageFilter.GaussianBlur(M * 0.02))
+    if LIGHT:
+        sh = Image.new('RGBA', (gs, gs), (0, 0, 0, 0))
+        sh.putalpha(blur.point(lambda v: int(v * 0.30)))
+        layer.alpha_composite(sh, (off, off + int(M * 0.018)))
+    else:
+        gl = Image.new('RGBA', (gs, gs), (190, 200, 230, 0))
+        gl.putalpha(blur.point(lambda v: int(v * 0.28)))
+        layer.alpha_composite(gl, (off, off))
     layer.alpha_composite(g, (off, off))
     mask = t.split()[3]
     layer.putalpha(ImageChops.multiply(layer.split()[3], mask))
@@ -103,7 +120,7 @@ def small(size):
     g = flat_glyph(size, 1.0)
     gs = round(size * 0.92)
     g = g.resize((gs, gs), Image.LANCZOS)
-    col = Image.new('RGBA', (gs, gs), (244, 245, 250, 255))
+    col = Image.new('RGBA', (gs, gs), (12, 12, 14, 255) if LIGHT else (244, 245, 250, 255))
     col.putalpha(g)
     off = (size - gs) // 2
     layer = Image.new('RGBA', (size, size), (0, 0, 0, 0))
@@ -126,22 +143,4 @@ i48.alpha_composite(m.resize((44, 44), Image.LANCZOS), (2, 2))
 i48.save(os.path.join(out, 'icon48.png'))
 small(32).save(os.path.join(out, 'icon32.png'))
 small(16).save(os.path.join(out, 'icon16.png'))
-
-# preview sheet: light and dark toolbars, real size + enlarged
-W, H = 1500, 760
-sheet = Image.new('RGB', (W, H), (255, 255, 255))
-d = ImageDraw.Draw(sheet)
-d.rectangle([0, H // 2, W, H], fill=(32, 33, 36))
-for row, bg in enumerate([(255, 255, 255), (32, 33, 36)]):
-    y0 = row * (H // 2) + 20
-    big = m.resize((340, 340), Image.LANCZOS)
-    sheet.paste(big, (20, y0), big)
-    x = 400
-    for name, zoom in (('icon128.png', 2), ('icon48.png', 4), ('icon32.png', 6), ('icon16.png', 10)):
-        im = Image.open(os.path.join(out, name))
-        z = im.resize((im.width * zoom, im.height * zoom), Image.NEAREST)
-        sheet.paste(z, (x, y0), z)
-        sheet.paste(im, (x, y0 + 270), im)
-        x += z.width + 30
-sheet.save(os.path.join(out, 'preview.png'))
-print('ok', out)
+print('ok', out, mode)
