@@ -54,9 +54,6 @@
 | `design/` | 아이콘 원본과 만드는 도구 |
 | `store/` | 크롬 웹 스토어에 올릴 때 쓸 글과 이미지 (아직 올리지 않음) |
 
-## 아이콘
-
-재생 삼각형이 좌우로 넓어지는 모양을 흰 타일에 검은 유리 재질로 올렸습니다. 재질은 [Paper Shaders](https://github.com/paper-design/shaders)의 liquid metal 셰이더([liquid-logo](https://github.com/paper-design/liquid-logo)와 같은 효과)로 렌더했고, 만드는 법은 [design/README.md](design/README.md)에 있어요.
 
 ## 라이선스
 
